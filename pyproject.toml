@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecommerce-sales-analytics"
+version = "1.1.0"
+description = "End-to-end e-commerce sales, returns and RFM customer analytics with a Streamlit dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.2.3,<3.0.0",
+    "numpy>=2.0.0,<3.0.0",
+    "openpyxl>=3.1.2,<4.0.0",
+    "xlrd>=2.0.1,<3.0.0",
+    "streamlit>=1.40.0,<2.0.0",
+    "plotly>=5.24.0,<7.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0,<10.0.0"]
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = [
+    "error::DeprecationWarning:src.*",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
