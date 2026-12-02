@@ -14,7 +14,12 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+import sys
+from pathlib import Path
 
+_PROJECT_ROOT = Path(__file__).resolve().parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 import pandas as pd
 import plotly.express as px
 import streamlit as st
